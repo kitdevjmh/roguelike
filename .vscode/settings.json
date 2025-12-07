@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "rogue survivor game.sln"
+    "dotnet.defaultSolution": "roguelike.sln"
 }
