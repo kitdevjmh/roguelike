@@ -5321,6 +5321,7 @@ MonoBehaviour:
   healthText: {fileID: 5692789093506364060}
   renderer: {fileID: 1736819125400716316}
   spawnIndicator: {fileID: 3349293928298122745}
+  collider: {fileID: 8427175364396431820}
   passAwayParticles: {fileID: 1203749342906269545}
   damage: 1
   attackFrequency: 1
@@ -5346,7 +5347,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9170619765965842208}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
