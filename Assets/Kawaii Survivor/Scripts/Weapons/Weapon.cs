@@ -10,7 +10,7 @@ public class Weapon : MonoBehaviour
         Attack
     }
     private State state;
-    
+
     [Header(" Elements ")]
     [SerializeField] private Transform hitDetectionTransform;
     [SerializeField] private BoxCollider2D hitCollider;
@@ -26,21 +26,19 @@ public class Weapon : MonoBehaviour
     [SerializeField] private Animator animator;
 
     private float attackTimer;
-    private List<Enemy> damagedEnemies = new List<Enemy>();
+    private List<MeleeEnemy> damagedEnemies = new List<MeleeEnemy>();
 
     [Header(" Animations ")]
     [SerializeField] private float aimLerp;
 
-    // Start is called before the first frame update
     void Start()
     {
         state = State.Idle;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        switch(state)
+        switch (state)
         {
             case State.Idle:
                 AutoAim();
@@ -54,11 +52,11 @@ public class Weapon : MonoBehaviour
 
     private void AutoAim()
     {
-        Enemy closestEnemy = GetClosestEnemy();
+        MeleeEnemy closestEnemy = GetClosestEnemy();
 
         Vector2 targetUpVector = Vector3.up;
 
-        if(closestEnemy != null)
+        if (closestEnemy != null)
         {
             ManageAttack();
             targetUpVector = (closestEnemy.transform.position - transform.position).normalized;
@@ -72,7 +70,7 @@ public class Weapon : MonoBehaviour
 
     private void ManageAttack()
     {
-        if(attackTimer >= attackDelay)
+        if (attackTimer >= attackDelay)
         {
             attackTimer = 0;
             StartAttack();
@@ -91,7 +89,6 @@ public class Weapon : MonoBehaviour
         state = State.Attack;
 
         damagedEnemies.Clear();
-
         animator.speed = 1f / attackDelay;
     }
 
@@ -103,56 +100,53 @@ public class Weapon : MonoBehaviour
     private void StopAttack()
     {
         state = State.Idle;
-
-        // Clear the attacked enemies
-        // Damaged enemies list
         damagedEnemies.Clear();
     }
 
     private void Attack()
     {
-        //Collider2D[] enemies = Physics2D.OverlapCircleAll(hitDetectionTransform.position, hitDetectionRadius, enemyMask);
-        Collider2D[] enemies = Physics2D.OverlapBoxAll(hitDetectionTransform.position,
+        Collider2D[] enemies = Physics2D.OverlapBoxAll(
+            hitDetectionTransform.position,
             hitCollider.bounds.size,
             hitDetectionTransform.localEulerAngles.z,
             enemyMask
-            );
+        );
 
         for (int i = 0; i < enemies.Length; i++)
         {
-            Enemy enemy = enemies[i].GetComponent<Enemy>();
+            MeleeEnemy enemy = enemies[i].GetComponent<MeleeEnemy>();
 
-            // 1. Is the enemy inside of the list ?
+            if (enemy == null)
+                continue;
+
             if (!damagedEnemies.Contains(enemy))
             {
                 enemy.TakeDamage(damage);
                 damagedEnemies.Add(enemy);
             }
-
-            // 2. If no let's attack him, and add it to the list
-
-            // 3. If Yes, let's continue, check the next enemy
-            enemies[i].GetComponent<Enemy>().TakeDamage(damage);
         }
     }
 
-    private Enemy GetClosestEnemy()
+    private MeleeEnemy GetClosestEnemy()
     {
-        Enemy closestEnemy = null;
+        MeleeEnemy closestEnemy = null;
         Collider2D[] enemies = Physics2D.OverlapCircleAll(transform.position, range, enemyMask);
 
-        if(enemies.Length <= 0)
+        if (enemies.Length <= 0)
             return null;
 
         float minDistance = range;
 
         for (int i = 0; i < enemies.Length; i++)
         {
-            Enemy enemyChecked = enemies[i].GetComponent<Enemy>();
+            MeleeEnemy enemyChecked = enemies[i].GetComponent<MeleeEnemy>();
+
+            if (enemyChecked == null)
+                continue;
 
             float distanceToEnemy = Vector2.Distance(transform.position, enemyChecked.transform.position);
 
-            if(distanceToEnemy < minDistance)
+            if (distanceToEnemy < minDistance)
             {
                 closestEnemy = enemyChecked;
                 minDistance = distanceToEnemy;

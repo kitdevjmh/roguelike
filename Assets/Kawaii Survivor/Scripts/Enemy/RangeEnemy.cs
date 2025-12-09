@@ -1,19 +1,19 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using TMPro;
 using System;
 
-[RequireComponent(typeof(EnemyMovement))]
-public class Enemy : MonoBehaviour
+[RequireComponent(typeof(EnemyMovement), typeof(RangeEnemyAttack))]
+
+public class RangeEnemy : MonoBehaviour
 {
     [Header(" Components ")]
     private EnemyMovement movement;
+    private RangeEnemyAttack attack;
 
     [Header(" Health ")]
     [SerializeField] private int maxHealth;
     private int health;
-    [SerializeField] private TextMeshPro healthText;
 
     [Header(" Elements ")]
     private Player player;
@@ -28,11 +28,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private ParticleSystem passAwayParticles;
 
     [Header(" Attack ")]
-    [SerializeField] private int damage;
-    [SerializeField] private float attackFrequency;
     [SerializeField] private float playerDetectionRadius;
-    private float attackDelay;
-    private float attackTimer;
 
     [Header(" Actions ")]
     public static Action<int, Vector2> onDamageTaken;
@@ -44,11 +40,13 @@ public class Enemy : MonoBehaviour
     void Start()
     {
         health = maxHealth;
-        healthText.text = health.ToString();
 
         movement = GetComponent<EnemyMovement>();
+        attack = GetComponent <RangeEnemyAttack>();
 
         player = FindFirstObjectByType<Player>();
+
+        attack.StorePlayer(player);
 
         if(player == null)
         {
@@ -56,8 +54,6 @@ public class Enemy : MonoBehaviour
             Destroy(gameObject);
         }
         StartSpawnSequence();
-
-        attackDelay = 1f / attackFrequency;
     }
 
     private void StartSpawnSequence()
@@ -90,36 +86,31 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(attackTimer >= attackDelay)
-            TryAttack();
-        else
-            Wait();
+        if (!renderer.enabled)
+            return;
+
+        ManageAttack();
     }
 
-    private void Wait()
-    {
-        attackTimer += Time.deltaTime;
-    }
-    private void TryAttack()
+    private void ManageAttack()
     {
         float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
 
-        if(distanceToPlayer <= playerDetectionRadius)
-            Attack();
+        if (distanceToPlayer > playerDetectionRadius)
+            movement.FollowPlayer();
+        else
+            TryAttack();
     }
-    private void Attack()
-    {
-        attackTimer = 0;
 
-        player.TakeDamage(damage);
+    private void TryAttack()
+    {
+        attack.AutoAim();
     }
 
     public void TakeDamage(int damage)
     {
         int realDamage = Mathf.Min(damage, health);
         health -= realDamage;
-
-        healthText.text = health.ToString();
 
         onDamageTaken?.Invoke(damage, transform.position);
 
