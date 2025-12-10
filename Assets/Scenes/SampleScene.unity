@@ -1068,7 +1068,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2400e417d036c8f4f9d0cb9844e042e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  candyPrefab: {fileID: 0}
+  candyPrefab: {fileID: 3144069807941210568, guid: 4deb901a0e6ecd043839fb0fb6f3824d, type: 3}
 --- !u!1 &518173858
 GameObject:
   m_ObjectHideFlags: 0
@@ -10276,6 +10276,7 @@ GameObject:
   - component: {fileID: 1440203888}
   - component: {fileID: 1440203885}
   - component: {fileID: 1440203889}
+  - component: {fileID: 1440203890}
   - component: {fileID: 1440203886}
   - component: {fileID: 1440203887}
   m_Layer: 7
@@ -10378,7 +10379,7 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.03548895, y: 0.58468056}
+  m_Offset: {x: -0.04, y: 0.54}
   m_Radius: 0.51726925
 --- !u!114 &1440203888
 MonoBehaviour:
@@ -10408,6 +10409,19 @@ MonoBehaviour:
   maxHealth: 10
   healthSlider: {fileID: 705257709}
   healthText: {fileID: 321376678}
+--- !u!114 &1440203890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440203881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38f71df5fc0e91c468bf4a320b54f17d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  daveCollider: {fileID: 1440203887}
 --- !u!1 &1467680688
 GameObject:
   m_ObjectHideFlags: 0
