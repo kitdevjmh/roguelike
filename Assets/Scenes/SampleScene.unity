@@ -179,6 +179,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 9170619765965842208, guid: ad7f45b2173442c4fa124b9163f24b67, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1357,6 +1361,10 @@ PrefabInstance:
     - target: {fileID: 9170619765965842208, guid: ad7f45b2173442c4fa124b9163f24b67, type: 3}
       propertyPath: m_Name
       value: Enemy (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9170619765965842208, guid: ad7f45b2173442c4fa124b9163f24b67, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8783,6 +8791,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 9170619765965842208, guid: ad7f45b2173442c4fa124b9163f24b67, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10215,6 +10227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb036920db4d9de41aaff92a6e8a6d48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  collider: {fileID: 1440203887}
 --- !u!114 &1440203889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10790,6 +10803,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 9170619765965842208, guid: ad7f45b2173442c4fa124b9163f24b67, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10932,6 +10949,10 @@ PrefabInstance:
     - target: {fileID: 9170619765965842208, guid: ad7f45b2173442c4fa124b9163f24b67, type: 3}
       propertyPath: m_Name
       value: Enemy (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9170619765965842208, guid: ad7f45b2173442c4fa124b9163f24b67, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11336,6 +11357,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 9170619765965842208, guid: ad7f45b2173442c4fa124b9163f24b67, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11356,11 +11381,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4502636580360916522, guid: 0113e846b5c1e0645978fdaba1952a89, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.44
+      value: 8.804
       objectReference: {fileID: 0}
     - target: {fileID: 4502636580360916522, guid: 0113e846b5c1e0645978fdaba1952a89, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -7.71
+      value: -2.253
       objectReference: {fileID: 0}
     - target: {fileID: 4502636580360916522, guid: 0113e846b5c1e0645978fdaba1952a89, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11397,10 +11422,6 @@ PrefabInstance:
     - target: {fileID: 8211619365430628561, guid: 0113e846b5c1e0645978fdaba1952a89, type: 3}
       propertyPath: m_Name
       value: Range Enemy
-      objectReference: {fileID: 0}
-    - target: {fileID: 8718341325947593320, guid: 0113e846b5c1e0645978fdaba1952a89, type: 3}
-      propertyPath: playerDetectionRadius
-      value: 4.33
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
