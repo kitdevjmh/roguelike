@@ -21,50 +21,18 @@ public class PlayerStatsManager : MonoBehaviour
             addends.Add(kvp.Key, 0);
     }
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        UpdatePlayerStats();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    void Start() => UpdatePlayerStats();
     public void AddPlayerStat(Stat stat, float value)
     {
-        // Player -> Base Stats
-
-        // Addends -> Upgrades in the Wave Transition
-        // // Stat - value
         if (addends.ContainsKey(stat))
-        {
-            if (stat == Stat.MoveSpeed)
-                Debug.Log(addends[stat] + " - Before");
-
             addends[stat] += value;
-
-            if(stat == Stat.MoveSpeed)
-                Debug.Log(addends[stat] + " - After");
-        }
         else
             Debug.LogError($"The key {stat} has not been found, this is not normal !!! Review your code !!!!");
 
         UpdatePlayerStats();
-        // Objects -> List Object stats
     }
 
-    public float GetStatValue(Stat stat)
-    {
-        float value = playerStats[stat] + addends[stat];
-
-        if(stat == Stat.MoveSpeed)
-            Debug.Log(value + " - Getting Stat Value");
-
-        return value;
-    }
+    public float GetStatValue(Stat stat) => playerStats[stat] + addends[stat];
 
     private void UpdatePlayerStats()
     {

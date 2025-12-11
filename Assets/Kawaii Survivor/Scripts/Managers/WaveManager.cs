@@ -51,8 +51,6 @@ public class WaveManager : MonoBehaviour, IGameStateListener
 
     private void StartWave(int waveIndex)
     {
-        Debug.Log("Starting Wave " + waveIndex);
-
         ui.UpdateWaveText("Wave " + (currentWaveIndex + 1) + " / " + waves.Length);
 
         localCounters.Clear();
@@ -118,7 +116,8 @@ public class WaveManager : MonoBehaviour, IGameStateListener
 
     private void DefeatAllEnemies()
     {
-        transform.Clear();
+        foreach (Enemy enemy in transform.GetComponentsInChildren<Enemy>())
+            enemy.PassAwayAfterWave();
     }
 
     private Vector2 GetSpawnPosition()

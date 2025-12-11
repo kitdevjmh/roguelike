@@ -13,7 +13,6 @@ public class PlayerController : MonoBehaviour, IPlayerStatsDependency
     [SerializeField] private float baseMoveSpeed;
     private float moveSpeed;
 
-    // Start is called before the first frame update
     void Start()
     {
         rig = GetComponent<Rigidbody2D>();
@@ -28,7 +27,6 @@ public class PlayerController : MonoBehaviour, IPlayerStatsDependency
     public void UpdateStats(PlayerStatsManager playerStatsManager)
     {
         float moveSpeedPercent = playerStatsManager.GetStatValue(Stat.MoveSpeed) / 100;
-        Debug.Log("Move Speed Percent : " + moveSpeedPercent);
         moveSpeed = baseMoveSpeed * (1 + moveSpeedPercent);
     }
 }

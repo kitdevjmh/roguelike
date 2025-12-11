@@ -93,10 +93,14 @@ public abstract class Enemy : MonoBehaviour
             PassAway();
     }
 
-    private void PassAway()
+    public void PassAway()
     {
         onPassedAway?.Invoke(transform.position);
+        PassAwayAfterWave();
+    }
 
+    public void PassAwayAfterWave()
+    {
         passAwayParticles.transform.SetParent(null);
         passAwayParticles.Play();
 

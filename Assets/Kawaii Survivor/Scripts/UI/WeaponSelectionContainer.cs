@@ -17,6 +17,7 @@ public class WeaponSelectionContainer : MonoBehaviour
 
     [Header(" Color ")]
     [SerializeField] private Image[] levelDependentImages;
+    [SerializeField] private Image outline;
 
     public void Configure(Sprite sprite, string name, int level, WeaponDataSO weaponData)
     {
@@ -25,6 +26,8 @@ public class WeaponSelectionContainer : MonoBehaviour
 
         Color imageColor = ColorHolder.GetColor(level);
         nameText.color = imageColor;
+
+        outline.color = ColorHolder.GetOutlineColor(level);
 
         foreach (Image image in levelDependentImages)
             image.color = imageColor;

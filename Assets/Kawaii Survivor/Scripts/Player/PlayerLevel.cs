@@ -40,7 +40,7 @@ public class PlayerLevel : MonoBehaviour
     private void UpdateVisuals()
     {
         xpBar.value = (float)currentXp / requiredXp;
-        levelText.text = "lvl " + (level + 1);
+        levelText.text = "Lv " + (level + 1);
     }
 
     private void CandyCollectedCallback(Candy candy)

@@ -86,15 +86,11 @@ public abstract class Weapon : MonoBehaviour, IPlayerStatsDependency
         criticalChance      =   Mathf.RoundToInt(calculatedStats[Stat.CriticalChance]);
         criticalPercent     =   calculatedStats[Stat.CriticalPercent];
         range               =   calculatedStats[Stat.Range];
-
-        Debug.Log("Damage : " + damage);
     }
 
     public void UpgradeTo(int targetLevel)
     {
         Level = targetLevel;
-
-        Debug.Log("Weapon Level : " + Level);
         ConfigureStats();
     }
 }
