@@ -47,5 +47,4 @@ public class CharacterDataSO : ScriptableObject
 
         private set { }
     }
-
 }
