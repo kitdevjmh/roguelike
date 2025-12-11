@@ -12,3 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b71cf5c7220ff924ab1ef747e1bbe78c, type: 3}
   m_Name: Character Data
   m_EditorClassIdentifier: 
+  <Name>k__BackingField: Dave
+  <Sprite>k__BackingField: {fileID: 21300000, guid: 95cd4e99917ba734bafe9d543625fe72, type: 3}
+  <PurchasePrice>k__BackingField: 0
+  attack: 0
+  attackSpeed: 1
+  criticalChance: -1
+  criticalPercent: 0
+  moveSpeed: 5
+  maxHealth: 100
+  range: 0
+  healthRecoverySpeed: 10
+  armor: 5
+  luck: 0
+  dodge: 0
+  lifeSteal: 1

@@ -25,16 +25,7 @@ public abstract class Weapon : MonoBehaviour, IPlayerStatsDependency
     [SerializeField] protected float aimLerp;
 
     [Header(" Level ")]
-    [field: SerializeField] public int Level { get; private set; }
-
-    void Start()
-    {
-    }
-
-    void Update()
-    {
-
-    }
+    public int Level { get; private set; }
 
     protected Enemy GetClosestEnemy()
     {
@@ -88,15 +79,22 @@ public abstract class Weapon : MonoBehaviour, IPlayerStatsDependency
 
     protected void ConfigureStats()
     {
-        float multiplier = 1 + (float)Level / 3;
+        Dictionary<Stat, float> calculatedStats = WeaponStatsCalculator.GetStats(WeaponData, Level);
 
-        damage = Mathf.RoundToInt(WeaponData.GetStatValue(Stat.Attack) * multiplier);
-        attackDelay = 1f / (WeaponData.GetStatValue(Stat.AttackSpeed) * multiplier);
+        damage              =   Mathf.RoundToInt(calculatedStats[Stat.Attack]);
+        attackDelay         =   1f / calculatedStats[Stat.AttackSpeed];
+        criticalChance      =   Mathf.RoundToInt(calculatedStats[Stat.CriticalChance]);
+        criticalPercent     =   calculatedStats[Stat.CriticalPercent];
+        range               =   calculatedStats[Stat.Range];
 
-        criticalChance = Mathf.RoundToInt(WeaponData.GetStatValue(Stat.CriticalChance) * multiplier);
-        criticalPercent = WeaponData.GetStatValue(Stat.CriticalPercent) * multiplier;
+        Debug.Log("Damage : " + damage);
+    }
 
-        if(WeaponData.Prefab.GetType() == typeof(RangeWeapon))
-            range = WeaponData.GetStatValue(Stat.Range) * multiplier;
+    public void UpgradeTo(int targetLevel)
+    {
+        Level = targetLevel;
+
+        Debug.Log("Weapon Level : " + Level);
+        ConfigureStats();
     }
 }
